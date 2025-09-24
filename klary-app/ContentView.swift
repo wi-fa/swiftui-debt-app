@@ -8,14 +8,35 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var theme = ThemeManager()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            HomeView()
+                .environmentObject(theme)
+                .tabItem {
+                    Image(systemName: "house")
+                    Text("Hem")
+                }
+            
+            MyDebtView()
+                .environmentObject(theme)
+                .tabItem {
+                    Image(systemName: "creditcard")
+                    Text("Mina Skulder")
+                }
         }
-        .padding()
+        .accentColor(theme.iconColor)
+        .background(theme.backgroundColor)
+        .preferredColorScheme(theme.isDarkMode ? .dark : .light)
+        .onAppear {
+            // Ta bort genomskinlighet från TabView
+            let appearance = UITabBarAppearance()
+            appearance.configureWithOpaqueBackground()
+            appearance.backgroundColor = UIColor(theme.backgroundColor)
+            UITabBar.appearance().standardAppearance = appearance
+            UITabBar.appearance().scrollEdgeAppearance = appearance
+        }
     }
 }
 
